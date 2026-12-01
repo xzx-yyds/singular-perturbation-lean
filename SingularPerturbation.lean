@@ -5,3 +5,5 @@ import SingularPerturbation.Peano
 import SingularPerturbation.ClosedSideTaylor
 import SingularPerturbation.FiniteZones
 import SingularPerturbation.Rev129D3Existence
+import SingularPerturbation.Nagumo.JumpExistence
+import SingularPerturbation.Reuse

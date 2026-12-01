@@ -1,0 +1,289 @@
+import SingularPerturbation.Archive.Engines
+import SingularPerturbation.Archive.Matching
+import SingularPerturbation.Archive.OuterExpansion
+import SingularPerturbation.Archive.PhysicalRegularity
+import SingularPerturbation.Branches.ApplicationPack
+import SingularPerturbation.Branches.ClosedMaximum
+import SingularPerturbation.Core
+import SingularPerturbation.FiniteZones
+import SingularPerturbation.HalfLine
+import SingularPerturbation.Range
+
+#check @SingPertToolbox.exp_neg_div_le_pow
+#print axioms SingPertToolbox.exp_neg_div_le_pow
+#check @SingPertToolbox.lv_max_principle
+#print axioms SingPertToolbox.lv_max_principle
+#check @SingPertToolbox.lvCutoff_deriv_bounded
+#print axioms SingPertToolbox.lvCutoff_deriv_bounded
+#check @SingPertToolbox.gronwall_decay_on
+#print axioms SingPertToolbox.gronwall_decay_on
+#check @DiplomEngine.FirstOrderGeneral.integral_hasDerivAt_of_continuous_partial
+#print axioms DiplomEngine.FirstOrderGeneral.integral_hasDerivAt_of_continuous_partial
+#check @DiplomEngine.FirstOrderGeneral.linSol_differentiableAt_time
+#print axioms DiplomEngine.FirstOrderGeneral.linSol_differentiableAt_time
+#check @DiplomEngine.FirstOrderGeneral.Phase.phase_ratio_bounds
+#print axioms DiplomEngine.FirstOrderGeneral.Phase.phase_ratio_bounds
+#check @DiplomEngine.FirstOrderGeneral.RootRegularity.unique_root_contDiffAt_of_partial_ne_zero
+#print axioms DiplomEngine.FirstOrderGeneral.RootRegularity.unique_root_contDiffAt_of_partial_ne_zero
+#check @DiplomEngine.FirstOrderGeneral.RootRegularity.pointwise_unique_of_periodic_selection_unique
+#print axioms DiplomEngine.FirstOrderGeneral.RootRegularity.pointwise_unique_of_periodic_selection_unique
+#check @DiplomEngine.FirstOrderGeneral.ClassicalBootstrap.classical_reduced_contDiff
+#print axioms DiplomEngine.FirstOrderGeneral.ClassicalBootstrap.classical_reduced_contDiff
+#check @DiplomEngine.FirstOrderGeneral.ClassicalJoint.tube_gronwall_bound
+#print axioms DiplomEngine.FirstOrderGeneral.ClassicalJoint.tube_gronwall_bound
+#check @DiplomEngine.FirstOrderGeneral.ClassicalJoint.classical_reduced_estimate_left
+#print axioms DiplomEngine.FirstOrderGeneral.ClassicalJoint.classical_reduced_estimate_left
+#check @DiplomEngine.FirstOrderGeneral.VariationalPrep.varSol_hasDerivAt
+#print axioms DiplomEngine.FirstOrderGeneral.VariationalPrep.varSol_hasDerivAt
+#check @DiplomEngine.FirstOrderGeneral.VariationalPrep.Gred_sub_split_of_tube
+#print axioms DiplomEngine.FirstOrderGeneral.VariationalPrep.Gred_sub_split_of_tube
+#check @DiplomEngine.heatKernel_heat_equation
+#print axioms DiplomEngine.heatKernel_heat_equation
+#check @DiplomEngine.heatSolution_heat_equation
+#print axioms DiplomEngine.heatSolution_heat_equation
+#check @DiplomEngine.heatSolution_abs_le
+#print axioms DiplomEngine.heatSolution_abs_le
+#check @DiplomEngine.heatSolution_tendsto_initial
+#print axioms DiplomEngine.heatSolution_tendsto_initial
+#check @DiplomEngine.thetaKernel_heat_equation
+#print axioms DiplomEngine.thetaKernel_heat_equation
+#check @DiplomEngine.FirstOrderGeneral.regularCancel_of_data
+#print axioms DiplomEngine.FirstOrderGeneral.regularCancel_of_data
+#check @DiplomEngine.FirstOrderGeneral.Phase.periodicMatchedProfiles_of_conditions
+#print axioms DiplomEngine.FirstOrderGeneral.Phase.periodicMatchedProfiles_of_conditions
+#check @DiplomEngine.FirstOrderGeneral.PhysicalSide.G2_zero_of_leftProfile
+#print axioms DiplomEngine.FirstOrderGeneral.PhysicalSide.G2_zero_of_leftProfile
+#check @DiplomEngine.FirstOrderGeneral.PhysicalSide.Un2_residual_bound_on_sides
+#print axioms DiplomEngine.FirstOrderGeneral.PhysicalSide.Un2_residual_bound_on_sides
+#check @Diplom.conditionsC_witnesses_jointContinuous
+#print axioms Diplom.conditionsC_witnesses_jointContinuous
+#check @DiplomEngine.FirstOrderGeneral.VariationalPrep.diffQuot_ode
+#print axioms DiplomEngine.FirstOrderGeneral.VariationalPrep.diffQuot_ode
+#check @DiplomEngine.theorem1_engine
+#print axioms DiplomEngine.theorem1_engine
+#check @DiplomEngine.theorem2_engine_regular
+#print axioms DiplomEngine.theorem2_engine_regular
+#check @DiplomEngine.F01Model.model_certificate
+#print axioms DiplomEngine.F01Model.model_certificate
+#check @DiplomEngine.FirstOrderGeneral.ExtensionAudit.no_full_line_G2_extension
+#print axioms DiplomEngine.FirstOrderGeneral.ExtensionAudit.no_full_line_G2_extension
+#check @DiplomEngine.FirstOrderGeneral.WitnessAudit.witness_regularity_not_forced
+#print axioms DiplomEngine.FirstOrderGeneral.WitnessAudit.witness_regularity_not_forced
+#check @DiplomEngine.FirstOrderGeneral.ClassicalInterfaceAudit.conditionsC_strictly_stronger
+#print axioms DiplomEngine.FirstOrderGeneral.ClassicalInterfaceAudit.conditionsC_strictly_stronger
+#check @DiplomPhysical.RangeAudit.exclude_lower
+#print axioms DiplomPhysical.RangeAudit.exclude_lower
+#check @DiplomPhysical.RangeAudit.no_periodic_solution
+#print axioms DiplomPhysical.RangeAudit.no_periodic_solution
+#check @DiplomPhysical.RangeAudit.no_barriers
+#print axioms DiplomPhysical.RangeAudit.no_barriers
+#check @DiplomRepair.weakMP_closed_zero
+#print axioms DiplomRepair.weakMP_closed_zero
+#check @DiplomP2s.pdComposite_limit
+#print axioms DiplomP2s.pdComposite_limit
+#check @DiplomP2l.vector_tikhonov_convergence
+#print axioms DiplomP2l.vector_tikhonov_convergence
+#check @DiplomP2r.weightedFlux_decomposition
+#print axioms DiplomP2r.weightedFlux_decomposition
+#check @DiplomPhysical.FiniteInterval.recover_from_interior
+#print axioms DiplomPhysical.FiniteInterval.recover_from_interior
+#check @DiplomPhysical.FiniteInterval.variation_hasDerivWithinAt
+#print axioms DiplomPhysical.FiniteInterval.variation_hasDerivWithinAt
+#check @DiplomPhysical.FiniteInterval.variation_unique
+#print axioms DiplomPhysical.FiniteInterval.variation_unique
+#check @ParameterDerivativeContract.c1_variational_of_hypotheses
+#print axioms ParameterDerivativeContract.c1_variational_of_hypotheses
+#check @ParameterDerivativeContract.Continuity.c0_of_hypotheses
+#print axioms ParameterDerivativeContract.Continuity.c0_of_hypotheses
+#check @ParameterDerivativeContract.Continuity.nearby_segments_in_tube
+#print axioms ParameterDerivativeContract.Continuity.nearby_segments_in_tube
+#check @DiplomPhysical.FiniteInterval.gronwall_from_interior
+#print axioms DiplomPhysical.FiniteInterval.gronwall_from_interior
+#check @ParameterDerivativeContract.Averages.segment_ftc
+#print axioms ParameterDerivativeContract.Averages.segment_ftc
+#check @ParameterDerivativeContract.Averages.c3_of_hypotheses
+#print axioms ParameterDerivativeContract.Averages.c3_of_hypotheses
+#check @ParameterDerivativeContract.Averages.target_proved
+#print axioms ParameterDerivativeContract.Averages.target_proved
+#check @DiplomPhysical.Pullback.abs_lower_on_relativeTube
+#print axioms DiplomPhysical.Pullback.abs_lower_on_relativeTube
+#check @DiplomPhysical.Pullback.left_denominator_tube
+#print axioms DiplomPhysical.Pullback.left_denominator_tube
+#check @DiplomPhysical.Pullback.right_denominator_tube
+#print axioms DiplomPhysical.Pullback.right_denominator_tube
+#check @DiplomPhysical.Pullback.FirstJet.left_physical_hypotheses
+#print axioms DiplomPhysical.Pullback.FirstJet.left_physical_hypotheses
+#check @DiplomPhysical.Pullback.FirstJet.right_physical_hypotheses
+#print axioms DiplomPhysical.Pullback.FirstJet.right_physical_hypotheses
+#check @DiplomPhysical.Pullback.FirstJet.interface_parameter
+#print axioms DiplomPhysical.Pullback.FirstJet.interface_parameter
+#check @DiplomPhysical.Pullback.TimeBridge.along_path
+#print axioms DiplomPhysical.Pullback.TimeBridge.along_path
+#check @DiplomPhysical.Pullback.TimeBridge.left_fixed_x_time
+#print axioms DiplomPhysical.Pullback.TimeBridge.left_fixed_x_time
+#check @DiplomPhysical.Pullback.TimeBridge.right_fixed_x_time
+#print axioms DiplomPhysical.Pullback.TimeBridge.right_fixed_x_time
+#check @DiplomPhysical.Pullback.JointVariation.strip_primitive
+#print axioms DiplomPhysical.Pullback.JointVariation.strip_primitive
+#check @DiplomPhysical.Pullback.JointVariation.variation_joint
+#print axioms DiplomPhysical.Pullback.JointVariation.variation_joint
+#check @DiplomPhysical.Pullback.JointVariation.actual_dt_joint
+#print axioms DiplomPhysical.Pullback.JointVariation.actual_dt_joint
+#check @DiplomPhysical.Pullback.JointCOne.pullback_c1
+#print axioms DiplomPhysical.Pullback.JointCOne.pullback_c1
+#check @DiplomPhysical.Pullback.JointCOne.left_physical_c1
+#print axioms DiplomPhysical.Pullback.JointCOne.left_physical_c1
+#check @DiplomPhysical.Pullback.JointCOne.right_physical_c1
+#print axioms DiplomPhysical.Pullback.JointCOne.right_physical_c1
+#check @DiplomPhysical.Pullback.SecondCoefficients.direction_graph_c1
+#print axioms DiplomPhysical.Pullback.SecondCoefficients.direction_graph_c1
+#check @DiplomPhysical.Pullback.SecondCoefficients.left_direction_c1
+#print axioms DiplomPhysical.Pullback.SecondCoefficients.left_direction_c1
+#check @DiplomPhysical.Pullback.SecondCoefficients.right_direction_c1
+#print axioms DiplomPhysical.Pullback.SecondCoefficients.right_direction_c1
+#check @DiplomPhysical.Pullback.VariationTime.primitive_time
+#print axioms DiplomPhysical.Pullback.VariationTime.primitive_time
+#check @DiplomPhysical.Pullback.VariationTime.left_second_time
+#print axioms DiplomPhysical.Pullback.VariationTime.left_second_time
+#check @DiplomPhysical.Pullback.VariationTime.right_second_time
+#print axioms DiplomPhysical.Pullback.VariationTime.right_second_time
+#check @DiplomPhysical.Pullback.JointCTwo.strip_step
+#print axioms DiplomPhysical.Pullback.JointCTwo.strip_step
+#check @DiplomPhysical.Pullback.JointCTwo.left_physical_c2
+#print axioms DiplomPhysical.Pullback.JointCTwo.left_physical_c2
+#check @DiplomPhysical.Pullback.JointCTwo.right_physical_c2
+#print axioms DiplomPhysical.Pullback.JointCTwo.right_physical_c2
+#check @DiplomPhysical.Pullback.ThirdCoefficients.direction_graph_c2
+#print axioms DiplomPhysical.Pullback.ThirdCoefficients.direction_graph_c2
+#check @DiplomPhysical.Pullback.ThirdCoefficients.left_direction_c2
+#print axioms DiplomPhysical.Pullback.ThirdCoefficients.left_direction_c2
+#check @DiplomPhysical.Pullback.ThirdCoefficients.right_direction_c2
+#print axioms DiplomPhysical.Pullback.ThirdCoefficients.right_direction_c2
+#check @DiplomPhysical.Pullback.VariationTwo.primitive_order
+#print axioms DiplomPhysical.Pullback.VariationTwo.primitive_order
+#check @DiplomPhysical.Pullback.VariationTwo.left_dt_c2
+#print axioms DiplomPhysical.Pullback.VariationTwo.left_dt_c2
+#check @DiplomPhysical.Pullback.VariationTwo.right_dt_c2
+#print axioms DiplomPhysical.Pullback.VariationTwo.right_dt_c2
+#check @DiplomPhysical.Pullback.JointCThree.left_physical_c3
+#print axioms DiplomPhysical.Pullback.JointCThree.left_physical_c3
+#check @DiplomPhysical.Pullback.JointCThree.right_physical_c3
+#print axioms DiplomPhysical.Pullback.JointCThree.right_physical_c3
+#check @DiplomPhysical.Pullback.JointCThree.left_trace_c3
+#print axioms DiplomPhysical.Pullback.JointCThree.left_trace_c3
+#check @DiplomPhysical.Pullback.MatchingIntegral.state_primitive
+#print axioms DiplomPhysical.Pullback.MatchingIntegral.state_primitive
+#check @DiplomPhysical.Pullback.MatchingIntegral.moving_integral
+#print axioms DiplomPhysical.Pullback.MatchingIntegral.moving_integral
+#check @DiplomPhysical.Pullback.MatchingIntegral.physical_H0_c3
+#print axioms DiplomPhysical.Pullback.MatchingIntegral.physical_H0_c3
+#check @DiplomPhysical.Pullback.PhysicalRoot.periodic_on_states
+#print axioms DiplomPhysical.Pullback.PhysicalRoot.periodic_on_states
+#check @DiplomPhysical.Pullback.PhysicalRoot.unique_in_states
+#print axioms DiplomPhysical.Pullback.PhysicalRoot.unique_in_states
+#check @DiplomPhysical.Pullback.PhysicalRoot.physical_root_c3
+#print axioms DiplomPhysical.Pullback.PhysicalRoot.physical_root_c3
+#check @DiplomPhysical.Pullback.PeriodicPhase.integral_eq_length_mean
+#print axioms DiplomPhysical.Pullback.PeriodicPhase.integral_eq_length_mean
+#check @DiplomPhysical.Pullback.PeriodicPhase.mean_joint
+#print axioms DiplomPhysical.Pullback.PeriodicPhase.mean_joint
+#check @DiplomPhysical.Pullback.PeriodicPhase.uniform_ratio
+#print axioms DiplomPhysical.Pullback.PeriodicPhase.uniform_ratio
+#check @DiplomPhysical.Pullback.PhysicalPhase.positive_integral_bounds
+#print axioms DiplomPhysical.Pullback.PhysicalPhase.positive_integral_bounds
+#check @DiplomPhysical.Pullback.PhysicalPhase.physical_phase_bounds
+#print axioms DiplomPhysical.Pullback.PhysicalPhase.physical_phase_bounds
+#check @DiplomPhysical.Pullback.HalfDecay.exp_left
+#print axioms DiplomPhysical.Pullback.HalfDecay.exp_left
+#check @DiplomPhysical.Pullback.HalfDecay.physical_profile_decay
+#print axioms DiplomPhysical.Pullback.HalfDecay.physical_profile_decay
+#check @DiplomPhysical.Pullback.PhysicalProfiles.FF_eq_on_interval
+#print axioms DiplomPhysical.Pullback.PhysicalProfiles.FF_eq_on_interval
+#check @DiplomPhysical.Pullback.PhysicalProfiles.periodic_matched_decay
+#print axioms DiplomPhysical.Pullback.PhysicalProfiles.periodic_matched_decay
+#check @DiplomPhysical.Pullback.PhysicalHalfLayer.second_order_on_open
+#print axioms DiplomPhysical.Pullback.PhysicalHalfLayer.second_order_on_open
+#check @DiplomPhysical.Pullback.PhysicalHalfLayer.periodic_half_pairs
+#print axioms DiplomPhysical.Pullback.PhysicalHalfLayer.periodic_half_pairs
+#check @DiplomPhysical.Pullback.FiniteLayerTime.finite_segment_c1
+#print axioms DiplomPhysical.Pullback.FiniteLayerTime.finite_segment_c1
+#check @DiplomPhysical.Pullback.FiniteLayerTime.physical_segments_c1
+#print axioms DiplomPhysical.Pullback.FiniteLayerTime.physical_segments_c1
+#check @DiplomPhysical.Pullback.LayerTimeLaw.actual_variation_law
+#print axioms DiplomPhysical.Pullback.LayerTimeLaw.actual_variation_law
+#check @DiplomPhysical.Pullback.LayerTimeLaw.physical_time_laws
+#print axioms DiplomPhysical.Pullback.LayerTimeLaw.physical_time_laws
+#check @SingPertToolbox.inv_pow_exp_le_pow
+#print axioms SingPertToolbox.inv_pow_exp_le_pow
+#check @DiplomPhysical.Pullback.FiniteLayerTime.endpoint_time_c1
+#print axioms DiplomPhysical.Pullback.FiniteLayerTime.endpoint_time_c1
+#check @DiplomPhysical.Pullback.LayerTailSign.physical_tail_sign
+#print axioms DiplomPhysical.Pullback.LayerTailSign.physical_tail_sign
+#check @DiplomPhysical.Pullback.TailComparison.two_tails
+#print axioms DiplomPhysical.Pullback.TailComparison.two_tails
+#check @DiplomPhysical.Pullback.TailComparison.physical_dt_decay
+#print axioms DiplomPhysical.Pullback.TailComparison.physical_dt_decay
+#check @DiplomPhysical.Pullback.RegularSideSolver.solve_on_strip
+#print axioms DiplomPhysical.Pullback.RegularSideSolver.solve_on_strip
+#check @DiplomPhysical.Pullback.RegularSideSolver.trace_of_side_data
+#print axioms DiplomPhysical.Pullback.RegularSideSolver.trace_of_side_data
+#check @DiplomPhysical.Pullback.SideJets.uniqueDiff_side
+#print axioms DiplomPhysical.Pullback.SideJets.uniqueDiff_side
+#check @DiplomPhysical.Pullback.SideJets.direction_shift
+#print axioms DiplomPhysical.Pullback.SideJets.direction_shift
+#check @DiplomPhysical.Pullback.RegularData.correction_solves
+#print axioms DiplomPhysical.Pullback.RegularData.correction_solves
+#check @DiplomPhysical.Pullback.WeightedSource.absorb_linear
+#print axioms DiplomPhysical.Pullback.WeightedSource.absorb_linear
+#check @DiplomPhysical.Pullback.WeightedSource.physical_source_decay
+#print axioms DiplomPhysical.Pullback.WeightedSource.physical_source_decay
+#check @DiplomPhysical.Pullback.HalfLineResponse.family_flux
+#print axioms DiplomPhysical.Pullback.HalfLineResponse.family_flux
+#check @DiplomPhysical.Pullback.HalfLineResponse.family_response
+#print axioms DiplomPhysical.Pullback.HalfLineResponse.family_response
+#check @DiplomPhysical.Pullback.HalfLineResponse.convolution_bound
+#print axioms DiplomPhysical.Pullback.HalfLineResponse.convolution_bound
+#check @DiplomPhysical.Pullback.HalfLineResponse.response_bound
+#print axioms DiplomPhysical.Pullback.HalfLineResponse.response_bound
+#check @DiplomPhysical.Pullback.HalfLineResponse.outward_jet
+#print axioms DiplomPhysical.Pullback.HalfLineResponse.outward_jet
+#check @DiplomPhysical.Pullback.HalfLineResponse.left_jet
+#print axioms DiplomPhysical.Pullback.HalfLineResponse.left_jet
+#check @DiplomPhysical.Pullback.HalfLineResponse.left_decay
+#print axioms DiplomPhysical.Pullback.HalfLineResponse.left_decay
+#check @DiplomPhysical.Pullback.HalfLineResponse.decaying_response_unique
+#print axioms DiplomPhysical.Pullback.HalfLineResponse.decaying_response_unique
+#check @DiplomPhysical.Pullback.FirstMatch.negative_denominator
+#print axioms DiplomPhysical.Pullback.FirstMatch.negative_denominator
+#check @DiplomPhysical.Pullback.FirstMatch.coupled
+#print axioms DiplomPhysical.Pullback.FirstMatch.coupled
+#check @DiplomPhysical.Pullback.FirstMatch.physical_first_order
+#print axioms DiplomPhysical.Pullback.FirstMatch.physical_first_order
+#check @SingPertCore.inv_pow_exp_away_le_pow
+#print axioms SingPertCore.inv_pow_exp_away_le_pow
+#check @SingPertCore.exp_envelope_away_uniform
+#print axioms SingPertCore.exp_envelope_away_uniform
+#check @SingPertCore.eventually_stateRangeOn_of_buffered_pow
+#print axioms SingPertCore.eventually_stateRangeOn_of_buffered_pow
+#check @SingPertCore.jumpKillerProfile_deriv_zero
+#print axioms SingPertCore.jumpKillerProfile_deriv_zero
+#check @SingPertCore.jumpKillerProfile_decay
+#print axioms SingPertCore.jumpKillerProfile_decay
+#check @SingPertCore.nonlinear_advection_margin_dominates
+#print axioms SingPertCore.nonlinear_advection_margin_dominates
+#check @SingPertCore.periodMap_fixed_iff_periodic
+#print axioms SingPertCore.periodMap_fixed_iff_periodic
+#check @SingPertCore.periodMap_existsUnique_of_contraction
+#print axioms SingPertCore.periodMap_existsUnique_of_contraction
+#check @SingPertCore.periodMap_unique_in_set_of_exp_decay
+#print axioms SingPertCore.periodMap_unique_in_set_of_exp_decay
+#check @SingPertCore.extendPeriodicReal_periodic
+#print axioms SingPertCore.extendPeriodicReal_periodic
+#check @SingPertCore.completeSpace_dirichletZeroEnds
+#print axioms SingPertCore.completeSpace_dirichletZeroEnds
+#check @SingPertCore.dampedRDAMode_pde
+#print axioms SingPertCore.dampedRDAMode_pde
+#check @SingPertCore.dampedRDAMode_away_bound
+#print axioms SingPertCore.dampedRDAMode_away_bound
+#check @SingPertCore.affineReducedObserve_eq_iff
+#print axioms SingPertCore.affineReducedObserve_eq_iff

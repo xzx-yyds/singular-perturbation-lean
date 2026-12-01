@@ -1,0 +1,15 @@
+{
+  "candidate_generation": 2,
+  "parent_commit": "33876930dc6cfcc844fd510c56151a23346bcdea",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "dependency_lock_sha256": "08008166407c821cc146dd5f96be33aa882c3bbfb130193c40c6acd235df6d49",
+  "library_modules_including_root": 528,
+  "sources": 506,
+  "indexed_explicit_declarations": 8769,
+  "indexed_public_names": 8458,
+  "examples": 9,
+  "checks": 4,
+  "selected_tools": 139,
+  "prototype_tools": 36,
+  "manifest": "SHA256SUMS"
+}

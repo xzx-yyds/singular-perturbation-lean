@@ -1,48 +1,55 @@
-# 奇异摄动：分段抛物传输问题的 Lean 结果
+# 奇异摄动的 Lean 定理库
 
-给定移动界面 `x₀(t)` 和正周期 `T`，在空间区间 `[-1,1]` 上考虑两侧方程
+这个库同时收录一维层剖面、标量边值问题、渐近展开和移动界面上的分段抛物传输问题。对两侧方程 `ε(uₓₓ−uₜ)=A uₓ+f`，已证结果包括一阶物理匹配、双开侧残量估计，以及**固定 ε 下、给定有序上下障碍和梯度界时的周期解存在性**。对常微分方程 `u''=q(u)`，另有从常数障碍或分段光滑函数障碍出发的二点边值存在定理。
 
-\[
-  \varepsilon(u_{xx}-u_t)=A^\pm(u,x,t,\varepsilon)u_x+f^\pm(u,x,t,\varepsilon).
-\]
+## 找定理
 
-**这个库给出固定正 ε 下的条件周期存在性**：如果两侧系数和边界满足 `SideSmoothInputs`，且已经给出同一对有序上下障碍及其空间梯度界，那么存在一个满足 Dirichlet 边界条件、始终夹在这对障碍间的周期解。这里没有从原始数据构造障碍，也不主张非线性解唯一。闭带上连续，开条带上空间一阶连续，两侧开域分别为抛物 `C²,¹`；没有断言二阶空间导数穿过界面连续。
+- **按问题浏览**：[领域与模块目录](docs/Topics.md) 覆盖全部子模块，包括未列入精选的工具；[阶段结果与假设](REUSE.md) 解释物理匹配、余量、二阶构造的适用边界。[Nagumo 边值问题](docs/Nagumo.md) 列出两侧二阶导数和折角跳向的具体条件。
+- **按清单浏览**：[139 条精选](docs/Selected.md)、[36 条可导入的原型声明](docs/Prototypes.md) 均可直接跳转到相应源码行。历史限定名可能表示同一数学结论，声明数不是独立定理数。
+- **按名字检索**：使用 Python 3 和随库的[查找脚本](tools/find.py)，无需安装依赖或编译。结果给出 `import`、相对源码行、来源编号及同领域用例。例如：
 
-## 使用
+  ```sh
+  python3 tools/find.py --exact DiplomPhysical.Pullback.FirstMatch.physical_first_order
+  python3 tools/find.py jump_upper
+  ```
 
-工具链由 `lean-toolchain` 固定为 Lean 4.35.0；唯一直接外部包是 mathlib，直接和传递 Git 修订均写入 `lake-manifest.json`。在项目根、使用已安装的指定工具链及对应依赖运行：
+  [全部声明](DECLARATIONS.tsv) 可按限定名筛选，`visibility=private` 表示模块内部辅助声明；[来源指纹](SOURCES.tsv) 以中性来源号与整源 SHA-256 区分 Lean 源版本；各自数学出处见[教材、课程与方法说明](docs/MathematicalSources.md)。指向当前发布树的路径见[模块表](docs/Modules.tsv)。
 
-```sh
-lake build
-lake env lean examples/Use.lean
-lake env lean checks/Axioms.lean
+## 可直接调用的结果
+
+| 需要什么 | 应用和边界 |
+|---|---|
+| 解算子或折角障碍给二点边值解 | [常系数和严格折角两例](examples/Nagumo.lean) 应用 `DiplomP2mono.nagumo_monotone_end_to_end` 与 `DiplomJumpNagumo.nagumo_jump_end_to_end`。非线性 `q` 全局连续且反序，合法区间上有界，还须验证障碍条件。该结果没有非线性解唯一性。 |
+| 匹配的一阶物理剖面 | [从 `Inputs` 提取](examples/FirstOrderMatch.lean)同一组 `Fixed` 剖面，以及满足 `PhysicalMatched` 的界面与两侧修正。它不是 PDE 解的误差估计。 |
+| 共同小参数窗口与修正中心 | [125：右侧估计](examples/ResidualWindow.lean) 从 `both_sides_residual_uniform_bound` 的同一窗口取出右开侧 `Cε` 界；[126：修正中心](examples/CorrectedCenter.lean) 取得 `CorrectedCenterTarget`。二者均需 `Inputs`、同一 `Fixed` 和双闭侧的 `StrictSideMargin`。绝对残量小不提供上下障碍所要求的符号。 |
+| 二阶剖面与界面跳量 | [128：同一代表、真实源商极限与双号跳](examples/SecondOrderStages.lean)；包括 `finalPieces_exists_familyLaws`、`finalPieces_center_matching_cubic` 及 `finalPieces_jump_upper/lower`。需按定理给出闭盒 C⁴ 输入、固定剖面以及相应的严格余量；最终近射线外障碍值 jet 不是整个非线性余项。 |
+| 线性唯一性、比较与条件周期解 | [原版消费入口](examples/Use.lean) 保留。`d2_complete` 给满足阻尼/漂移与数据条件的线性周期传输解、梯度界和闭带唯一性；`d4_complete` 是比较定理而不是造解；`d3_exists_trapped_of_barriers` 在固定 `0<ε≤E` 的 `SideSmoothInputs`、`OrderedBarrierPair` 和 `BarrierGradientBound` 下产出被夹住的周期解，不推出非线性唯一性。 |
+| 其他基础工具 | [全线热方程常初值](examples/ArchiveHeat.lean)、[周期一致负间隙](examples/PrototypeGap.lean)、[LV 四阶常系数模型与边界观测](examples/LegacyBranches.lean)。另有 Tikhonov 型条件收敛、半轴响应唯一性、指数包络、周期映射、闭状态区间触边反例等，见领域目录。 |
+
+## 导入和离线复建
+
+```lean
+import SingularPerturbation
+
+#check @Rev129PeriodicTransmission.d3_exists_trapped_of_barriers
+#check @DiplomPhysical.Pullback.FirstMatch.physical_first_order
 ```
 
-第一次在没有依赖的机器上执行 Lake 可能需要联网。**离线复建**：先备好所锁定的九个依赖检出（可带与同一工具链匹配的 mathlib 及传递库编译缓存），在新的工作副本中放到 `.lake/packages/`，从空的本库构建目录运行以上命令。不要复制任何旧项目的 `.olean`，也不需要额外的本地库、修改 `LEAN_PATH` 或更新锁。校验发布文件：`shasum -a 256 -c SHA256SUMS`。用于日常消费时只需 `import SingularPerturbation`，也可只导入某个子模块。
+也可只导入所需子模块。库沿用首版的 Lean 4.35.0 和锁文件中的九个 Git 修订，唯一直接依赖是 mathlib。先在未放入 `.lake/` 的纯源码树核验清单，再在独立工作副本中构建。离线运行需要已安装的指定工具链和与 `lake-manifest.json` 匹配的依赖检出及其编译缓存；本库从空的 `.lake/build` 开始，不要使用原项目的 `.olean`，不要更新锁。
 
-[消费示例](examples/Use.lean) 实际用 `d3_complete.periodic_exists_trapped` 取出解和闭带不等式，用 `d2_complete.solve_unique` 比较两个给定的线性解，并将离层估计实例化到具体指数。
+```sh
+python3 tools/check_tree.py          # 纯源码包；Git 检出请加 --checkout
+# 校验后，在工作副本中放好锁定的 .lake/packages/，再执行：
+lake build
+lake env lean examples/Use.lean
+lake env lean examples/Nagumo.lean
+lake env lean checks/Axioms.lean
+# 运行其余用例及显式公理查询；任一失败立即退出
+for f in examples/*.lean checks/*.lean; do lake env lean "$f" || exit 1; done
+```
 
-## 结果导航
+`checks/Axioms.lean` 检查本包环境常量的传递公理是否都属于 `propext`、`Classical.choice`、`Quot.sound`；不符合即报错。发布文件只列源码、文档和索引，不带第三方缓存、失败草稿、未完成证明或历史审核日志。`SHA256SUMS` 覆盖发布文件但不包含自身，校验应在未构建的源码副本运行。
 
-| 入口 | 输入与输出 |
-|---|---|
-| `Rev129PeriodicTransmission.d2_complete` | 移动界面 `C¹`、周期端值 `C²`；两侧有界可测周期源和漂移，开侧内盒满足抛物 Hölder；`λ>0` 且 `2Bdr ≤ √λ`。给线性阻尼周期解、显式 `GradEstimate` 及闭条带 `EqOn` 唯一性。|
-| `Rev126ReviewPlanD4.d4_complete` | 两侧线性符号、界面导数跳向、边界/初始迹与相应系数界，给初边值及周期比较、非线性比较和障碍夹逼。阻尼周期分支用正零阶条件；周期加权分支还需给定权函数。夹逼本身不是造解。|
-| `Rev129PeriodicTransmission.d3_complete` | `0<ε≤E`，`SideSmoothInputs`（含闭盒侧系数 `C¹` 和周期性）、`OrderedBarrierPair`、`BarrierGradientBound`；得到同一个 `PeriodicSolution` 和 `Trapped`。证明的保序及不变区间调用 D4。其移位常数和梯度估计可以依赖 ε。|
-| `Rev129PeriodicTransmission.G_dx_L1_le` | 正时刻的一维 Dirichlet 镜像核，一阶空间导数的积分界；区别于全线 Gaussian 质量归一。`Rev129D2Probes` 另含动界面例、折角及共振等边界检查。|
-| `SingPertCore.*` | 37 条核心声明：离层指数胜幂、正缓冲留域、单位斜率消跳、`M>σ` 时的余项吸收、周期映射/收缩、显式阻尼模态、仿射观测反演和零端连续函数空间。周期映射需要给定演化及重启恒等式，不能替 PDE 构造演化。|
-| `DiplomPhysical.RangeAudit.{data_conditions,no_periodic_solution,no_barriers}` | 同一数据满足形式化的 `Conditions`，但闭状态区间触边时，对 `0<ε<1/100` 无本库意义的周期解，亦无有序障碍；不是否定所有有正余量的情形。|
-| `DiplomPhysical.Pullback.HalfLineResponse.decaying_response_unique` | 在给定系数、强迫、衰减及初端条件下识别半轴线性响应；不延拓到全轴。|
-| `DiplomP2l.vector_tikhonov_convergence`、`DiplomP2s.pdComposite_limit`、`DiplomP2r.weightedFlux_decomposition` | 给定层的指数界和误差分解，在离初层区得到向量误差界；有限个正松弛率的标量解在固定 `t>0` 的极限；加权通量的代数恒等式。不是周期 PDE 可解性。|
-| `Rev128SecondOrderBarrier.frozen_limit_of_split`、`finalSide_taylor3_bound`、`finalSide_taylor2_direct`、`finalSide_taylor1_primitive` | 右侧 Peano 商要有真实极限，不是仅给 `limUnder` 的数值。闭侧 Taylor 要同一侧上的连续导数字段、内部真导数、导数界和合法线段，并保留 `SecondBarrierInputsC4`。这里是逐线段估计，不是近区保尾残量。|
+## 尚未证明
 
-## 范围以外
-
-| 阶段 | 数学状态及此版边界 |
-|---|---|
-| 移动闭侧正则性与一阶物理匹配（至 424） | 原工程有从物理输入选定匹配剖面的 `physical_first_order`；本版取半轴唯一性、物理域及 D4 所用输入接口，未打包整条联合正则性及一阶匹配构造。不能由 `Inputs` 数据类型单独取得这些结论。|
-| 双侧一阶残量（125）/修正中心（126） | 原结果分别给双开侧绝对残量一致 `O(ε)`，及同窗修正中心合法性、`O(ε²)` 差等；还需 `Inputs`、同一 `Fixed`、两闭侧 `StrictSideMargin`。这两个端点及它们的完整上游证明未打包；绝对值小也不给上下障碍残量符号。|
-| 二阶障碍（128） | 本版保留 `C⁴→Simple` 的单向投影、Peano 商和闭侧 Taylor 工具。原有非齐次 Q₀、Q₂/P₂、Q₁Bar 阶段律（`c4StagePack_exists_Q1BarStageLaws`）、正 δ 与族律（`finalPieces_exists_familyLaws`）、中心三次匹配（`finalPieces_center_matching_cubic`）及跳量符号（`finalPieces_jump_upper/lower`）需要额外的剖面、严格内点及更长的证明链，未作为可导入的构造交付。`Simple` 的 `f∈C³` 不能反向升为 `C⁴`。|
-| PDE 定理一/二 | 从同一物理数据构造完整二阶障碍、梯度、三区有符号残量和闭带对齐仍缺。固定 ε 条件存在不推出相对于 `U₁` 的一致 `Cε²`，更非任意阶误差。亦未证明任意初相位下同一解和同一障碍对的全未来稳定/吸引。|
-
-[声明索引](DECLARATIONS.tsv) 按 Lean 限定名对应发布模块、源文件编号与原行；[来源表](SOURCES.tsv) 给出相对路径与整源 SHA-256。这里只包含选定的声明、证明及其依赖；编译日志、旧构建产物和工作通信不属于库。
+数据结构或以其他定理为前提的归约不能代替构造。由同一物理数据和二阶代表控制近区的完整非线性余项，再拼接三区有符号残量、构造同一对障碍和所需梯度界，仍是开放步骤。因此尚不能从原始方程数据推出一般的 `Cε²` 一致逼近，更不能推出任意阶误差或任意初相位在同一对障碍上的全未来吸引。部分闭状态区间触边的数据甚至不容许周期解；有关反例不是对具有严格正余量数据的否定。
