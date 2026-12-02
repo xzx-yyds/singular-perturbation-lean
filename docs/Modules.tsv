@@ -1,4 +1,16 @@
 topic	module	path	public_declarations	example
+parametric	SingularPerturbation.Analysis.HalfLineRegularity	SingularPerturbation/Analysis/HalfLineRegularity.lean	34	examples/HalfLineParameterEstimates.lean
+parametric	SingularPerturbation.Analysis.HalfLineUniqueness	SingularPerturbation/Analysis/HalfLineUniqueness.lean	3	examples/HalfLineParameterEstimates.lean
+parametric	SingularPerturbation.Analysis.LinearODE	SingularPerturbation/Analysis/LinearODE.lean	19	examples/ParameterDependentODE.lean
+parametric	SingularPerturbation.Analysis.LinearVolterra	SingularPerturbation/Analysis/LinearVolterra.lean	10	examples/VolterraRegularity.lean
+parametric	SingularPerturbation.Analysis.MovingInterval	SingularPerturbation/Analysis/MovingInterval.lean	25	examples/ParameterDependentODE.lean
+parametric	SingularPerturbation.Analysis.NonlinearVolterra	SingularPerturbation/Analysis/NonlinearVolterra.lean	21	examples/VolterraRegularity.lean
+parametric	SingularPerturbation.Analysis.ParameterIntegral	SingularPerturbation/Analysis/ParameterIntegral.lean	11	examples/ParameterDependentODE.lean
+parametric	SingularPerturbation.Analysis.PolynomialCoefficients	SingularPerturbation/Analysis/PolynomialCoefficients.lean	14	examples/ParameterDependentODE.lean
+parametric	SingularPerturbation.Analysis.TailIntegral	SingularPerturbation/Analysis/TailIntegral.lean	17	examples/HalfLineParameterEstimates.lean
+parametric	SingularPerturbation.Analysis.TaylorComposition	SingularPerturbation/Analysis/TaylorComposition.lean	12	examples/ParameterDependentODE.lean
+parametric	SingularPerturbation.Analysis.TaylorOnSegment	SingularPerturbation/Analysis/TaylorOnSegment.lean	1	examples/ParameterDependentODE.lean
+parametric	SingularPerturbation.Analysis.WeightedTaylorRemainder	SingularPerturbation/Analysis/WeightedTaylorRemainder.lean	4	examples/ParameterDependentODE.lean
 heat	SingularPerturbation.Archive.Engines	SingularPerturbation/Archive/Engines.lean	185	examples/ArchiveHeat.lean
 physics	SingularPerturbation.Archive.Equations	SingularPerturbation/Archive/Equations.lean	597	examples/FirstOrderMatch.lean
 physics	SingularPerturbation.Archive.Matching	SingularPerturbation/Archive/Matching.lean	195	examples/FirstOrderMatch.lean
@@ -281,6 +293,7 @@ nagumo	SingularPerturbation.Nagumo.JumpExistence	SingularPerturbation/Nagumo/Jum
 nagumo	SingularPerturbation.Nagumo.Linear	SingularPerturbation/Nagumo/Linear.lean	18	examples/Nagumo.lean
 nagumo	SingularPerturbation.Nagumo.Monotone	SingularPerturbation/Nagumo/Monotone.lean	15	examples/Nagumo.lean
 linear	SingularPerturbation.NextBlockTarget_D4	SingularPerturbation/NextBlockTarget_D4.lean	18	examples/Use.lean
+parametric	SingularPerturbation.ParametricAnalysis	SingularPerturbation/ParametricAnalysis.lean	0	examples/ParameterDependentODE.lean
 second	SingularPerturbation.Peano	SingularPerturbation/Peano.lean	17	examples/SecondOrderStages.lean
 physics	SingularPerturbation.Physical	SingularPerturbation/Physical.lean	57	examples/FirstOrderMatch.lean
 physics	SingularPerturbation.Range	SingularPerturbation/Range.lean	7	examples/FirstOrderMatch.lean

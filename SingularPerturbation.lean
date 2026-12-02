@@ -10,3 +10,4 @@ import SingularPerturbation.Reuse
 import SingularPerturbation.Nagumo.ConstantBarriers
 import SingularPerturbation.Nagumo.CornerBarriers
 import SingularPerturbation.Estimates.ExponentialTails
+import SingularPerturbation.ParametricAnalysis

@@ -19,6 +19,8 @@
 - [独立历史工具与模型](#legacy)
 - [汇总导入及依赖接口](#index)
 
+- [含参分析 · Анализ с параметрами · Parametric analysis](#parametric)
+
 <a id="basic"></a>
 ## 指数估计、缓冲与函数空间
 
@@ -340,3 +342,16 @@
 
 [`Branches`](../SingularPerturbation/Branches.lean) (0) · [`History`](../SingularPerturbation/History.lean) (0) · [`MathlibBridge`](../SingularPerturbation/MathlibBridge.lean) (0) · [`Reuse`](../SingularPerturbation/Reuse.lean) (0) · [`Stages`](../SingularPerturbation/Stages.lean) (0)
 
+
+<a id="parametric"></a>
+## 含参分析 · Анализ с параметрами · Parametric analysis
+
+[适用条件与例子 · Условия и примеры · Hypotheses and examples](Parametric/README.md)。
+
+[`HalfLineRegularity`](../SingularPerturbation/Analysis/HalfLineRegularity.lean) (34) · [`HalfLineUniqueness`](../SingularPerturbation/Analysis/HalfLineUniqueness.lean) (3) · [`LinearODE`](../SingularPerturbation/Analysis/LinearODE.lean) (19) · [`LinearVolterra`](../SingularPerturbation/Analysis/LinearVolterra.lean) (10)
+
+[`MovingInterval`](../SingularPerturbation/Analysis/MovingInterval.lean) (25) · [`NonlinearVolterra`](../SingularPerturbation/Analysis/NonlinearVolterra.lean) (21) · [`ParameterIntegral`](../SingularPerturbation/Analysis/ParameterIntegral.lean) (11) · [`PolynomialCoefficients`](../SingularPerturbation/Analysis/PolynomialCoefficients.lean) (14)
+
+[`TailIntegral`](../SingularPerturbation/Analysis/TailIntegral.lean) (17) · [`TaylorComposition`](../SingularPerturbation/Analysis/TaylorComposition.lean) (12) · [`TaylorOnSegment`](../SingularPerturbation/Analysis/TaylorOnSegment.lean) (1) · [`WeightedTaylorRemainder`](../SingularPerturbation/Analysis/WeightedTaylorRemainder.lean) (4)
+
+[`ParametricAnalysis`](../SingularPerturbation/ParametricAnalysis.lean) (0)
