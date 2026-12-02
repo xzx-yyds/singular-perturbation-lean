@@ -4449,6 +4449,11 @@ SingularPerturbation.Historical.State	SingPertPilot.DampedDirichlet.instNonempty
 SingularPerturbation.Historical.State	SingPertPilot.DampedDirichlet.left	public	def	7	RU428	7	propext,Classical.choice,Quot.sound
 SingularPerturbation.Historical.State	SingPertPilot.DampedDirichlet.right	public	def	8	RU428	8	propext,Classical.choice,Quot.sound
 SingularPerturbation.Historical.State	SingPertPilot.DampedDirichlet.zeroEnds	public	def	9	RU428	9	propext,Classical.choice,Quot.sound
+SingularPerturbation.Nagumo.ConstantBarriers	TwoPointBVP.constantSourceSolution	public	abbrev	11	API01	11	propext,Classical.choice,Quot.sound
+SingularPerturbation.Nagumo.ConstantBarriers	TwoPointBVP.constantSourceSolution_eq	public	theorem	15	API01	15	propext,Classical.choice,Quot.sound
+SingularPerturbation.Nagumo.ConstantBarriers	TwoPointBVP.exists_solution_of_constant_barriers	public	theorem	22	API01	22	propext,Classical.choice,Quot.sound
+SingularPerturbation.Nagumo.CornerBarriers	TwoPointBVP.CornerDerivatives	public	structure	11	API02	11	propext,Classical.choice,Quot.sound
+SingularPerturbation.Nagumo.CornerBarriers	TwoPointBVP.exists_solution_of_corner_barriers	public	theorem	27	API02	27	propext,Classical.choice,Quot.sound
 SingularPerturbation.Nagumo.FunctionBarriers	DiplomP2monoFun.monoIter_limit_continuousOn_fun	public	theorem	119	NAG02	2202	propext,Classical.choice,Quot.sound
 SingularPerturbation.Nagumo.FunctionBarriers	DiplomP2monoFun.monoIter_limit_fixed_fun	public	theorem	12	NAG02	2094	propext,Classical.choice,Quot.sound
 SingularPerturbation.Nagumo.FunctionBarriers	DiplomP2monoFun.monoIter_limit_one_fun	public	theorem	227	NAG02	2312	propext,Classical.choice,Quot.sound

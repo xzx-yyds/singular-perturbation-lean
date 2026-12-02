@@ -44,6 +44,31 @@ Follow a number for all modules on that topic, or a title for a representative L
 [t15]: ../SingularPerturbation/Historical
 [t16]: ../SingularPerturbation/Reuse.lean
 
+## 单主题导入 · Импорт одной темы · Single-topic imports
+
+[边值问题接口对照 · Условия краевой задачи · Boundary-value API](TwoPointBVP.md)。每段独立；каждый фрагмент независим; each snippet is standalone.
+
+[常数障碍：端值 1、4 跨过反应项 `3−max(u,2)` 的折点 · Постоянные барьеры и нелинейная правая часть · Constant barriers with a switching reaction](../examples/ConstantBarrierBVP.lean)
+
+```lean
+import SingularPerturbation.Nagumo.ConstantBarriers
+#check TwoPointBVP.exists_solution_of_constant_barriers
+```
+
+[折角障碍：非零常源，上解在 `1/3` 处严格向下折 · Строгий излом верхнего барьера в `1/3` · Strict corner of the upper barrier at `1/3`](../examples/CornerBarrierBVP.lean)
+
+```lean
+import SingularPerturbation.Nagumo.CornerBarriers
+#check TwoPointBVP.exists_solution_of_corner_barriers
+```
+
+[离层指数估计：在移动中心外一致吸收 `ε⁻²` · Равномерная оценка вдали от подвижного центра · A tail bound uniform outside a moving strip](../examples/ExponentialTails.lean)
+
+```lean
+import SingularPerturbation.Estimates.ExponentialTails
+#check SingPertCore.inv_pow_exp_away_le_pow
+```
+
 ## 两个边值问题 · Две краевые задачи · Two boundary value problems
 
 | 中文 | Русский | English |
@@ -57,7 +82,7 @@ Follow a number for all modules on that topic, or a title for a representative L
 
 ## 声明与检索 · Объявления и поиск · Declarations and search
 
-- [139 条精选声明 · 139 избранных объявлений · 139 selected declarations](Selected.md)
+- [139 条精选声明：按适用范围 · 139 избранных объявлений по области применимости · 139 selected declarations by scope](Selected.md)
 - [36 条原型声明 · 36 объявлений из прототипов · 36 prototype declarations](Prototypes.md)
 - [全部声明 · Все объявления · All declarations](../DECLARATIONS.tsv) · [模块与源码路径 · Модули и пути к исходным файлам · Modules and source paths](Modules.tsv)
 - [数学出处 · Математические источники · Mathematical sources](MathematicalSources.md) · [结果与假设 · Результаты и предположения · Results and hypotheses](../REUSE.md)

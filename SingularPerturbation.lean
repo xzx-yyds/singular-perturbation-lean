@@ -7,3 +7,6 @@ import SingularPerturbation.FiniteZones
 import SingularPerturbation.Rev129D3Existence
 import SingularPerturbation.Nagumo.JumpExistence
 import SingularPerturbation.Reuse
+import SingularPerturbation.Nagumo.ConstantBarriers
+import SingularPerturbation.Nagumo.CornerBarriers
+import SingularPerturbation.Estimates.ExponentialTails

@@ -24,6 +24,8 @@
 
 离层指数胜幂、缓冲留域、收缩周期映射、阻尼模态及零端值空间。 [实参示例](../examples/Use.lean)。
 
+[`Estimates.ExponentialTails`](../SingularPerturbation/Estimates/ExponentialTails.lean) (0)：专题入口，复用 `Core` 的现名。[移动中心算例](../examples/ExponentialTails.lean)。
+
 [`Core`](../SingularPerturbation/Core.lean) (37)
 
 
@@ -33,6 +35,8 @@
 反序非线性与合法上下障碍给二点边值解；函数障碍允许在一处出现指定方向的斜率跳。 [实参示例](../examples/Nagumo.lean)。
 
 [`Branches.JumpNagumo`](../SingularPerturbation/Branches/JumpNagumo.lean) (47) · [`Nagumo.FunctionBarriers`](../SingularPerturbation/Nagumo/FunctionBarriers.lean) (6) · [`Nagumo.JumpComparison`](../SingularPerturbation/Nagumo/JumpComparison.lean) (14) · [`Nagumo.JumpExistence`](../SingularPerturbation/Nagumo/JumpExistence.lean) (7) · [`Nagumo.Linear`](../SingularPerturbation/Nagumo/Linear.lean) (18)
+
+[`Nagumo.ConstantBarriers`](../SingularPerturbation/Nagumo/ConstantBarriers.lean) (3) · [`Nagumo.CornerBarriers`](../SingularPerturbation/Nagumo/CornerBarriers.lean) (2)。[调用条件与实例](TwoPointBVP.md)。
 
 [`Nagumo.Monotone`](../SingularPerturbation/Nagumo/Monotone.lean) (15)
 

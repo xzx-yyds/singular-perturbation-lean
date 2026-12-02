@@ -1,15 +1,20 @@
 {
-  "candidate_generation": 2,
-  "parent_commit": "33876930dc6cfcc844fd510c56151a23346bcdea",
+  "candidate_generation": 3,
+  "parent_commit": "c34dadeb39b10f54de7462094caf8420894f5413",
   "toolchain": "leanprover/lean4:v4.35.0",
   "dependency_lock_sha256": "08008166407c821cc146dd5f96be33aa882c3bbfb130193c40c6acd235df6d49",
-  "library_modules_including_root": 528,
-  "sources": 506,
-  "indexed_explicit_declarations": 8769,
-  "indexed_public_names": 8458,
-  "examples": 9,
-  "checks": 4,
+  "library_modules_including_root": 531,
+  "sources": 509,
+  "indexed_explicit_declarations": 8774,
+  "indexed_public_names": 8463,
+  "examples": 12,
+  "checks": 5,
   "selected_tools": 139,
   "prototype_tools": 36,
-  "manifest": "SHA256SUMS"
+  "manifest": "SHA256SUMS",
+  "selected_by_scope": {
+    "general_analysis": 50,
+    "specified_equation_classes": 41,
+    "paper_model": 48
+  }
 }

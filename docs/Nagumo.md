@@ -6,6 +6,8 @@
 import SingularPerturbation.Nagumo.JumpExistence
 ```
 
+[中性接口、常源解公式与两个独立用例](TwoPointBVP.md)。下文保留原名，以便核查旧代码。
+
 **用解算子验证常数障碍。** `DiplomP2iter.Tbvp q u₀ u₁ v` 是以 `q(v(x))` 为源项、端值为 `u₀,u₁` 的线性边值解，记为 `T(v)`。若 `a ≤ T(a)(x)` 且 `T(b)(x) ≤ b` 对整个闭区间成立，`DiplomP2mono.nagumo_monotone_end_to_end` 给出解。这两个不等式是前提，不是仅由 `a ≤ b` 导出的结论。`DiplomP2monoFun.nagumo_monotone_end_to_end_fun` 把常数换成全局连续函数 `α,β`，要求 `a ≤ α ≤ β ≤ b` 和 `α ≤ T(α)`、`T(β) ≤ β` 在闭区间成立。
 
 **用分段导数验证函数障碍。** 对一个 `0<t₀<1`，`DiplomJumpNagumo.nagumo_jump_end_to_end` 用以下条件代替解算子不等式。仍需 `α,β` 全局连续且在 `[0,1]` 上满足 `a ≤ α ≤ β ≤ b`。

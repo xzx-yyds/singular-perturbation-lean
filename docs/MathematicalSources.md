@@ -22,3 +22,7 @@
 ## 项目方程与阶段结论
 
 `Archive`、`FirstOrder`、`SecondOrder` 和周期传输模块来自对分段反应–对流–扩散边值问题的项目形式化，问题的两个论文级目标与已证阶段结论分开。半轴内层、边界匹配、比较原理、热核、变分方程等方法是既有数学；项目在源码中指定物理域、单侧导数、合法采样窗口、相位和定量余项，证明相应的精确声明。应按每个声明的实际量词引用，而不是将方法文献、简化模型或目标结构视为完整论文定理的依据。
+
+## 公开调用接口
+
+`API01` 和 `API02` 分别标识本仓 [`ConstantBarriers`](../SingularPerturbation/Nagumo/ConstantBarriers.lean) 和 [`CornerBarriers`](../SingularPerturbation/Nagumo/CornerBarriers.lean) 的完整发布源码，`original_line` 即该文件行号；数学输入、结论和证明来源见[新旧签名对照](TwoPointBVP.md)。`API03` 记录只导入现有引理的 [`ExponentialTails`](../SingularPerturbation/Estimates/ExponentialTails.lean)，无新的显式声明。接口和用例不计为新增数学成果。

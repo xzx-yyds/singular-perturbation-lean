@@ -7,7 +7,7 @@
 ## 找定理
 
 - **按问题浏览**：[领域与模块目录](docs/Topics.md) 覆盖全部子模块，包括未列入精选的工具；[阶段结果与假设](REUSE.md) 解释物理匹配、余量、二阶构造的适用边界。[Nagumo 边值问题](docs/Nagumo.md) 列出两侧二阶导数和折角跳向的具体条件。
-- **按清单浏览**：[139 条精选](docs/Selected.md)、[36 条可导入的原型声明](docs/Prototypes.md) 均可直接跳转到相应源码行。历史限定名可能表示同一数学结论，声明数不是独立定理数。
+- **按清单浏览**：[139 条精选：按通用分析工具、规定方程类、论文模型专用区分](docs/Selected.md)、[36 条可导入的原型声明](docs/Prototypes.md) 均可直接跳转到相应源码行。历史限定名可能表示同一数学结论，声明数不是独立定理数。
 - **按名字检索**：使用 Python 3 和随库的[查找脚本](tools/find.py)，无需安装依赖或编译。结果给出 `import`、相对源码行、来源编号及同领域用例。例如：
 
   ```sh
@@ -16,6 +16,31 @@
   ```
 
   [全部声明](DECLARATIONS.tsv) 可按限定名筛选，`visibility=private` 表示模块内部辅助声明；[来源指纹](SOURCES.tsv) 以中性来源号与整源 SHA-256 区分 Lean 源版本；各自数学出处见[教材、课程与方法说明](docs/MathematicalSources.md)。指向当前发布树的路径见[模块表](docs/Modules.tsv)。
+
+## 从自己的数据调用
+
+每段都是独立的最小导入；点标题查看给出实际数据的用例。[两点边值定理的逐项假设和新旧签名](docs/TwoPointBVP.md)。新名只整理已有定理，不是新的数学结果。
+
+[常数障碍：端值 1、4 跨过反应项 `3−max(u,2)` 的折点](examples/ConstantBarrierBVP.lean)
+
+```lean
+import SingularPerturbation.Nagumo.ConstantBarriers
+#check TwoPointBVP.exists_solution_of_constant_barriers
+```
+
+[折角障碍：非零常源，上解在 `1/3` 处严格向下折](examples/CornerBarrierBVP.lean)
+
+```lean
+import SingularPerturbation.Nagumo.CornerBarriers
+#check TwoPointBVP.exists_solution_of_corner_barriers
+```
+
+[离层指数估计：在移动中心外一致吸收 `ε⁻²`](examples/ExponentialTails.lean)
+
+```lean
+import SingularPerturbation.Estimates.ExponentialTails
+#check SingPertCore.inv_pow_exp_away_le_pow
+```
 
 ## 可直接调用的结果
 

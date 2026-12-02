@@ -4,6 +4,7 @@ physics	SingularPerturbation.Archive.Equations	SingularPerturbation/Archive/Equa
 physics	SingularPerturbation.Archive.Matching	SingularPerturbation/Archive/Matching.lean	195	examples/FirstOrderMatch.lean
 physics	SingularPerturbation.Archive.OuterExpansion	SingularPerturbation/Archive/OuterExpansion.lean	194	examples/FirstOrderMatch.lean
 physics	SingularPerturbation.Archive.PhysicalRegularity	SingularPerturbation/Archive/PhysicalRegularity.lean	163	examples/FirstOrderMatch.lean
+index	SingularPerturbation.Branches	SingularPerturbation/Branches.lean	0	examples/Use.lean
 ode	SingularPerturbation.Branches.AdjointStability	SingularPerturbation/Branches/AdjointStability.lean	5	examples/FirstOrderMatch.lean
 ode	SingularPerturbation.Branches.ApplicationPack	SingularPerturbation/Branches/ApplicationPack.lean	252	examples/FirstOrderMatch.lean
 ode	SingularPerturbation.Branches.CROS_and_counterexample	SingularPerturbation/Branches/CROS_and_counterexample.lean	5	examples/FirstOrderMatch.lean
@@ -40,9 +41,9 @@ ode	SingularPerturbation.Branches.UpperLower	SingularPerturbation/Branches/Upper
 ode	SingularPerturbation.Branches.V3Three	SingularPerturbation/Branches/V3Three.lean	128	examples/FirstOrderMatch.lean
 ode	SingularPerturbation.Branches.VasilievaBoundaryFunctions	SingularPerturbation/Branches/VasilievaBoundaryFunctions.lean	5	examples/FirstOrderMatch.lean
 ode	SingularPerturbation.Branches.WronskianReduction	SingularPerturbation/Branches/WronskianReduction.lean	5	examples/FirstOrderMatch.lean
-index	SingularPerturbation.Branches	SingularPerturbation/Branches.lean	0	examples/Use.lean
 second	SingularPerturbation.ClosedSideTaylor	SingularPerturbation/ClosedSideTaylor.lean	23	examples/SecondOrderStages.lean
 basic	SingularPerturbation.Core	SingularPerturbation/Core.lean	37	examples/Use.lean
+basic	SingularPerturbation.Estimates.ExponentialTails	SingularPerturbation/Estimates/ExponentialTails.lean	0	examples/ExponentialTails.lean
 ode	SingularPerturbation.FiniteZones	SingularPerturbation/FiniteZones.lean	13	examples/FirstOrderMatch.lean
 prototype	SingularPerturbation.FirstOrder.A1Combined	SingularPerturbation/FirstOrder/A1Combined.lean	1	examples/PrototypeGap.lean
 prototype	SingularPerturbation.FirstOrder.A1Fterm2	SingularPerturbation/FirstOrder/A1Fterm2.lean	3	examples/PrototypeGap.lean
@@ -272,6 +273,8 @@ legacy	SingularPerturbation.Historical.Rev83T1a	SingularPerturbation/Historical/
 legacy	SingularPerturbation.Historical.State	SingularPerturbation/Historical/State.lean	8	examples/LegacyBranches.lean
 index	SingularPerturbation.History	SingularPerturbation/History.lean	0	examples/Use.lean
 index	SingularPerturbation.MathlibBridge	SingularPerturbation/MathlibBridge.lean	0	examples/Use.lean
+nagumo	SingularPerturbation.Nagumo.ConstantBarriers	SingularPerturbation/Nagumo/ConstantBarriers.lean	3	examples/ConstantBarrierBVP.lean
+nagumo	SingularPerturbation.Nagumo.CornerBarriers	SingularPerturbation/Nagumo/CornerBarriers.lean	2	examples/CornerBarrierBVP.lean
 nagumo	SingularPerturbation.Nagumo.FunctionBarriers	SingularPerturbation/Nagumo/FunctionBarriers.lean	6	examples/Nagumo.lean
 nagumo	SingularPerturbation.Nagumo.JumpComparison	SingularPerturbation/Nagumo/JumpComparison.lean	14	examples/Nagumo.lean
 nagumo	SingularPerturbation.Nagumo.JumpExistence	SingularPerturbation/Nagumo/JumpExistence.lean	7	examples/Nagumo.lean
