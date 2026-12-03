@@ -8,6 +8,10 @@
 
 [参数积分、线性 ODE、Volterra 方程、半轴估计与有限 Taylor 复合](docs/Parametric/README.md)：包含定理的适用域、导入路径和可编译示例。线性 Volterra 解由积分算子构造；非线性正则性结论使用一族已经给出的解。
 
+[Banach 空间分析扩展 · Анализ в банаховых пространствах · Banach-space analysis](docs/Parametric/README.md#banach-analysis)：线性 ODE、移动端点积分、Volterra 方程和半轴尾积分。
+
+[一维反应–扩散–对流 · Одномерная реакция–диффузия–конвекция · One-dimensional reaction–diffusion–advection](docs/ReactionDiffusion/README.md)：移动界面几何、半轴层、比较原理及固定正系数下的线性周期传输。
+
 ## 找定理
 
 - **按问题浏览**：[领域与模块目录](docs/Topics.md) 覆盖全部子模块，包括未列入精选的工具；[阶段结果与假设](REUSE.md) 解释物理匹配、余量、二阶构造的适用边界。[Nagumo 边值问题](docs/Nagumo.md) 列出两侧二阶导数和折角跳向的具体条件。

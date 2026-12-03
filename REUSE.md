@@ -4,6 +4,13 @@
 
 `import SingularPerturbation.Reuse` 一次导入以下结果；也可按表中的路径加 `SingularPerturbation.` 前缀逐模块导入。`examples/` 给可执行的参数实例或字段消费。各声明的全部量词、假设、结论和证明在对应 Lean 文件中，不能用名称中的 `Target`、`complete`、`uniform` 或 `exists` 代替其类型。
 
+## 通用接口 · Общие интерфейсы · Generic interfaces
+
+- [`SingularPerturbation.ParametricAnalysis`](docs/Parametric/README.md#banach-analysis)：实 Banach 空间分析 · Анализ в вещественных банаховых пространствах · Analysis in real Banach spaces.
+- [`SingularPerturbation.ReactionDiffusion`](docs/ReactionDiffusion/README.md)：移动界面上的反应–扩散–对流 · Реакция–диффузия–конвекция с подвижной границей раздела · Reaction–diffusion–advection with a moving interface.
+
+## 其他模块 · Другие модули · Other modules
+
 | 模块/模块族 | 可以用来做什么 | 使用边界 |
 |---|---|---|
 | `Archive.Equations`、`Archive.Engines` | 原区间与拉伸坐标、实际残量恒等式和归约；全线热核、卷积解、紧正时间导数界、初值极限、周期 Theta 核；有条件稳定引擎。常初值 `f=3` 的热方程见 `examples/ArchiveHeat.lean`。 | 全空间卷积不是移动界面上的 Dirichlet 解；零系数模型和归约不产生任意系数的障碍。旧的 `paperG` 系列仅可按其原类型辨认兼容接口；物理残量取 `G2`/`Un2`。 |

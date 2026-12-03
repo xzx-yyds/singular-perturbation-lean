@@ -17,3 +17,5 @@ import SingularPerturbation.Nagumo.ConstantBarriers
 import SingularPerturbation.Nagumo.CornerBarriers
 import SingularPerturbation.Estimates.ExponentialTails
 import SingularPerturbation.ParametricAnalysis
+
+import SingularPerturbation.ReactionDiffusion

@@ -20,6 +20,7 @@
 - [汇总导入及依赖接口](#index)
 
 - [含参分析 · Анализ с параметрами · Parametric analysis](#parametric)
+- [一维反应–扩散–对流 · Одномерная реакция–диффузия–конвекция · One-dimensional reaction–diffusion–advection](#reaction-diffusion)
 
 <a id="basic"></a>
 ## 指数估计、缓冲与函数空间
@@ -354,4 +355,18 @@
 
 [`TailIntegral`](../SingularPerturbation/Analysis/TailIntegral.lean) (17) · [`TaylorComposition`](../SingularPerturbation/Analysis/TaylorComposition.lean) (12) · [`TaylorOnSegment`](../SingularPerturbation/Analysis/TaylorOnSegment.lean) (1) · [`WeightedTaylorRemainder`](../SingularPerturbation/Analysis/WeightedTaylorRemainder.lean) (4)
 
+[`BanachLinearODE`](../SingularPerturbation/Analysis/BanachLinearODE.lean) (7) · [`MovingEndpointIntegral`](../SingularPerturbation/Analysis/MovingEndpointIntegral.lean) (3) · [`BanachVolterra`](../SingularPerturbation/Analysis/BanachVolterra.lean) (32) · [`ImproperTailFTC`](../SingularPerturbation/Analysis/ImproperTailFTC.lean) (4) · [`PolyExpTailBounds`](../SingularPerturbation/Analysis/PolyExpTailBounds.lean) (2)
+
 [`ParametricAnalysis`](../SingularPerturbation/ParametricAnalysis.lean) (0)
+
+<a id="reaction-diffusion"></a>
+
+## 一维反应–扩散–对流 · Одномерная реакция–диффузия–конвекция · One-dimensional reaction–diffusion–advection
+
+[适用条件与例子 · Условия и примеры · Hypotheses and examples](ReactionDiffusion/README.md).
+
+[`GeometryAndScaling`](../SingularPerturbation/ReactionDiffusion/GeometryAndScaling.lean) (78) · [`PipelineContracts`](../SingularPerturbation/ReactionDiffusion/PipelineContracts.lean) (68)
+
+[`ComparisonDefs`](../SingularPerturbation/ReactionDiffusion/ComparisonDefs.lean) (29) · [`LinearComparison`](../SingularPerturbation/ReactionDiffusion/LinearComparison.lean) (3) · [`NonlinearComparison`](../SingularPerturbation/ReactionDiffusion/NonlinearComparison.lean) (9)
+
+[`LinearPeriodicDefs`](../SingularPerturbation/ReactionDiffusion/LinearPeriodicDefs.lean) (15) · [`LinearPeriodicPullback`](../SingularPerturbation/ReactionDiffusion/LinearPeriodicPullback.lean) (36) · [`ReactionDiffusion`](../SingularPerturbation/ReactionDiffusion.lean) (0)

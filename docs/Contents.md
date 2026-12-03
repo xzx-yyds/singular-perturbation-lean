@@ -27,7 +27,9 @@ Follow a number for all modules on that topic, or a title for a representative L
 | [15](Topics.md#legacy) | [早期独立模型与工具：周期映射、边界控制][t15] | [Ранние самостоятельные модели и методы: отображение за период и граничное управление][t15] | [Earlier independent models and tools: period maps and boundary control][t15] |
 | [16](Topics.md#index) | [汇总导入与依赖接口][t16] | [Сводные модули импорта и интерфейсы зависимостей][t16] | [Aggregate imports and dependency interfaces][t16] |
 | [17](Topics.md#parametric) | [含参分析与 Taylor 余项][t17] | [Анализ с параметрами и остаток Тейлора][t17] | [Parametric analysis and Taylor remainders][t17] |
+| [18](Topics.md#reaction-diffusion) | [一维反应–扩散–对流][t18] | [Одномерная реакция–диффузия–конвекция][t18] | [One-dimensional reaction–diffusion–advection][t18] |
 
+[t18]: ReactionDiffusion/README.md
 [t17]: Parametric/README.md
 [t1]: ../SingularPerturbation/Core.lean
 [t2]: ../examples/Nagumo.lean
