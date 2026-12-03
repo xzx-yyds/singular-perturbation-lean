@@ -87,6 +87,6 @@ for f in examples/*.lean checks/*.lean; do lake env lean "$f" || exit 1; done
 
 ## 许可与引用
 
-- **版权归属**：`Copyright 2026 熊祝萱 (Zhuxuan Xiong)`
+- **版权归属**：`Copyright 熊祝萱 (Zhuxuan Xiong)`
 - **开源协议**：采用 [Apache License 2.0](LICENSE)。
 - **学术引用**：见根目录 [CITATION.cff](CITATION.cff)（也可使用 GitHub 页面右侧的 Cite this repository）。
