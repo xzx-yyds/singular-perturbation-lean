@@ -1,3 +1,9 @@
+/-
+Copyright 熊祝萱 (Zhuxuan Xiong). All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: 熊祝萱 (Zhuxuan Xiong)
+-/
+
 import SingularPerturbation.Nagumo.Monotone
 
 /-! 函数上下障碍满足解算子不等式时的存在性。 -/

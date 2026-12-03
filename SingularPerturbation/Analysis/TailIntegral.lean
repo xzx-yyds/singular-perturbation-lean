@@ -1,3 +1,9 @@
+/-
+Copyright 熊祝萱 (Zhuxuan Xiong). All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: 熊祝萱 (Zhuxuan Xiong)
+-/
+
 import SingularPerturbation.Analysis.ParameterIntegral
 
 /-! Parameter derivatives of half-line Bochner integrals. The parameter order and the

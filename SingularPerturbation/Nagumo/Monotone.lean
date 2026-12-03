@@ -1,3 +1,9 @@
+/-
+Copyright 熊祝萱 (Zhuxuan Xiong). All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: 熊祝萱 (Zhuxuan Xiong)
+-/
+
 import SingularPerturbation.Nagumo.Linear
 
 /-! 连续反序源项与常数上下障碍的单调迭代。 -/

@@ -17,27 +17,27 @@
 
 ### 指数估计与取值范围 · Экспоненциальные оценки и область значений · Exponential estimates and range bounds
 
-- [`SingPertToolbox.exp_neg_div_le_pow`](../SingularPerturbation/FiniteZones.lean#L5)：`c>0`、任意自然数 `N`：当 `ε→0⁺`，最终 `exp(−c/ε) ≤ εᴺ`。
+- [`SingPertToolbox.exp_neg_div_le_pow`](../SingularPerturbation/FiniteZones.lean#L11)：`c>0`、任意自然数 `N`：当 `ε→0⁺`，最终 `exp(−c/ε) ≤ εᴺ`。
 - [`SingPertToolbox.inv_pow_exp_le_pow`](../SingularPerturbation/Branches/ApplicationPack.lean#L100)：固定 `L,λ>0`，可同时吸收 `(L/ε)ⁿ`；右端是 `Lⁿ εᴺ`。
-- [`SingPertCore.inv_pow_exp_away_le_pow`](../SingularPerturbation/Core.lean#L26)：`c,d>0`，在所有 `|x|≥d` 上用同一窗口吸收 `ε⁻ᵏ exp(−c|x|/ε)`。
-- [`SingPertCore.exp_envelope_away_uniform`](../SingularPerturbation/Core.lean#L43)：`|x|≥d>0` 时单位振幅指数包络最终 ≤ `εᴺ`；本条没有振幅常数或负幂参数。
+- [`SingPertCore.inv_pow_exp_away_le_pow`](../SingularPerturbation/Core.lean#L32)：`c,d>0`，在所有 `|x|≥d` 上用同一窗口吸收 `ε⁻ᵏ exp(−c|x|/ε)`。
+- [`SingPertCore.exp_envelope_away_uniform`](../SingularPerturbation/Core.lean#L49)：`|x|≥d>0` 时单位振幅指数包络最终 ≤ `εᴺ`；本条没有振幅常数或负幂参数。
 - [`DiplomPhysical.Pullback.WeightedSource.absorb_linear`](../SingularPerturbation/Archive/Matching.lean#L2021)：`k>0` 时以 `(1+2/k)exp(−k|ξ|/2)` 控制 `(1+|ξ|)exp(−k|ξ|)`，无需层方程。
 - [`DiplomPhysical.Pullback.HalfLineResponse.convolution_bound`](../SingularPerturbation/Archive/Matching.lean#L2345)：`x≥0, ℓ<μ, ℓ≤k` 时指数卷积 ≤ `exp(−ℓx)/(μ−ℓ)`；对 `μ=k` 仍适用。
 - [`DiplomPhysical.Pullback.HalfLineResponse.family_flux`](../SingularPerturbation/Archive/Matching.lean#L2261)：右半带连续、时间周期的 `H` 有 `B exp(−kx)` 包络 (`k>0`)：`G=−∫ₓ^∞ H` 连续周期，`G′=H`（含端点 within），且 `|G|≤(B/k)exp(−kx)`。无需齐次解或特征因子。
 - [`SingPertToolbox.lvCutoff_deriv_bounded`](../SingularPerturbation/Branches/ApplicationPack.lean#L694)：仅对库中给定的光滑截断 `lvCutoff δ`，`δ>0` 时其导数全轴有界；并非任意截断族对 `δ` 一致。
-- [`SingPertCore.jumpKillerProfile_deriv_zero`](../SingularPerturbation/Core.lean#L98)：显式函数 `ξ exp(−γξ)` 在零点的真实导数为 1，`γ` 任意；这条本身不是一次界面拼接。
-- [`SingPertCore.jumpKillerProfile_decay`](../SingularPerturbation/Core.lean#L112)：`γ>0, ξ≥0` 时同一函数的绝对值 ≤ `(2/γ)exp(−γξ/2)`。
-- [`SingPertCore.nonlinear_advection_margin_dominates`](../SingularPerturbation/Core.lean#L130)：`M>σ`、`c₀>0,C≥0` 时最终 `C ε^(2M−σ) ≤ (c₀/2) εᴹ` 并留出另一半余量；没有障碍或算子符号作为结论。
-- [`SingPertCore.eventually_stateRangeOn_of_buffered_pow`](../SingularPerturbation/Core.lean#L62)：`P : EquationData` 必须传入，但仅用于 `stateLo/stateHi`。任意集合 `S` 上正缓冲 `δ`、误差 ≤ `Cεᵏ`（`k≥1`）确保小正 ε 时仍在闭区间；不要求几何、方程或剖面。
-- [`DiplomP2l.vector_tikhonov_convergence`](../SingularPerturbation/FiniteZones.lean#L106)：`VecTikhonovData` 只打包正 `C,κ,H` 和任意层的指数界；给任意两族的误差分解 ≤ `C₂(ε+‖layer(t/ε)‖)`，得 `δ<t<H` 上一致 `O(ε)`。不从慢快系统导出该分解。
-- [`DiplomP2r.weightedFlux_decomposition`](../SingularPerturbation/FiniteZones.lean#L169)：四个任意实数的加权差恒等式；`dm,dp` 不必是实际通量或导数。
-- [`SingPertCore.affineReducedObserve_eq_iff`](../SingularPerturbation/Core.lean#L289)：对指定仿射观测式、`wR≠0,1+wR≠0`，给定目标等价于右输入等于显式逆。六个标量可独立给出；结论无边值解、无自由界面控制。
+- [`SingPertCore.jumpKillerProfile_deriv_zero`](../SingularPerturbation/Core.lean#L104)：显式函数 `ξ exp(−γξ)` 在零点的真实导数为 1，`γ` 任意；这条本身不是一次界面拼接。
+- [`SingPertCore.jumpKillerProfile_decay`](../SingularPerturbation/Core.lean#L118)：`γ>0, ξ≥0` 时同一函数的绝对值 ≤ `(2/γ)exp(−γξ/2)`。
+- [`SingPertCore.nonlinear_advection_margin_dominates`](../SingularPerturbation/Core.lean#L136)：`M>σ`、`c₀>0,C≥0` 时最终 `C ε^(2M−σ) ≤ (c₀/2) εᴹ` 并留出另一半余量；没有障碍或算子符号作为结论。
+- [`SingPertCore.eventually_stateRangeOn_of_buffered_pow`](../SingularPerturbation/Core.lean#L68)：`P : EquationData` 必须传入，但仅用于 `stateLo/stateHi`。任意集合 `S` 上正缓冲 `δ`、误差 ≤ `Cεᵏ`（`k≥1`）确保小正 ε 时仍在闭区间；不要求几何、方程或剖面。
+- [`DiplomP2l.vector_tikhonov_convergence`](../SingularPerturbation/FiniteZones.lean#L112)：`VecTikhonovData` 只打包正 `C,κ,H` 和任意层的指数界；给任意两族的误差分解 ≤ `C₂(ε+‖layer(t/ε)‖)`，得 `δ<t<H` 上一致 `O(ε)`。不从慢快系统导出该分解。
+- [`DiplomP2r.weightedFlux_decomposition`](../SingularPerturbation/FiniteZones.lean#L175)：四个任意实数的加权差恒等式；`dm,dp` 不必是实际通量或导数。
+- [`SingPertCore.affineReducedObserve_eq_iff`](../SingularPerturbation/Core.lean#L295)：对指定仿射观测式、`wR≠0,1+wR≠0`，给定目标等价于右输入等于显式逆。六个标量可独立给出；结论无边值解、无自由界面控制。
 
 ### 导数、积分和连续依赖 · Производные, интегралы и непрерывная зависимость · Derivatives, integrals and continuous dependence
 
 - [`SingPertToolbox.gronwall_decay_on`](../SingularPerturbation/Branches/ApplicationPack.lean#L1062)：`E` 在 `[0,T]` 连续，内部有实际导数且 `E′≤−μE`（`μ>0`），则 `E(t)≤E(0)exp(−μt)`；不是事先给定方程的解。
 - [`DiplomEngine.FirstOrderGeneral.ClassicalJoint.tube_gronwall_bound`](../SingularPerturbation/Archive/OuterExpansion.lean#L2607)：`z` 全轴可微，`|z(−1)|≤η`，在 `[−1,M]` 的管内有 `|z′|≤K|z|+η`；Gronwall 上界严格小于管半径时整段满足此界。
-- [`DiplomPhysical.FiniteInterval.gronwall_from_interior`](../SingularPerturbation/HalfLine.lean#L28)：`f,g` 闭段连续，内部 `f′=g`；左端初值界和闭段上 `|g|≤K|f|+e` 给逐点 Gronwall 界。
+- [`DiplomPhysical.FiniteInterval.gronwall_from_interior`](../SingularPerturbation/HalfLine.lean#L34)：`f,g` 闭段连续，内部 `f′=g`；左端初值界和闭段上 `|g|≤K|f|+e` 给逐点 Gronwall 界。
 - [`DiplomPhysical.Pullback.HalfDecay.exp_left`](../SingularPerturbation/Archive/Matching.lean#L611)：`x≤0` 上有真实导数 `f′=d≥cf`，得 `f(x)≤f(0)exp(cx)`；符号、绝对值或 `c>0` 并非本条结论。
 - [`DiplomEngine.FirstOrderGeneral.integral_hasDerivAt_of_continuous_partial`](../SingularPerturbation/Archive/OuterExpansion.lean#L481)：`F,Fₜ` 在全平面连续，且每个点有实际时间偏导；任意固定有限积分上下限可移入参数导数。
 - [`DiplomPhysical.FiniteInterval.recover_from_interior`](../SingularPerturbation/Archive/PhysicalRegularity.lean#L254)：`[0,1]` 上 `f,g` 连续且内部 `f′=g`，含端点有 `f(x)=f(0)+∫₀ˣg`。
@@ -68,11 +68,11 @@
 - [`DiplomEngine.FirstOrderGeneral.RootRegularity.unique_root_contDiffAt_of_partial_ne_zero`](../SingularPerturbation/Archive/OuterExpansion.lean#L1693)：`F` 在基点 Cⁿ，`n≠0`、根处状态偏导非零、两区间端点连续；给出基点内部根和区间根识别条件，得所选 `p` 在基点 Cⁿ。
 - [`DiplomEngine.FirstOrderGeneral.RootRegularity.pointwise_unique_of_periodic_selection_unique`](../SingularPerturbation/Archive/OuterExpansion.lean#L1716)：`F` 对每个状态周期、区间端点及根选择周期，若在**所有**周期根选择中唯一，则区间内逐点唯一；不能只排除其他光滑根。
 - [`DiplomPhysical.Pullback.PhysicalRoot.unique_in_states`](../SingularPerturbation/Archive/Matching.lean#L429)：同类逐点唯一性，只需在 `[l,r]` 中状态样本的周期性，但各时刻开根区间须含于 `[l,r]`；仍量化所有周期选择。
-- [`SingPertCore.periodMap_fixed_iff_periodic`](../SingularPerturbation/Core.lean#L159)：非负时间上 `U(0,x)=x` 及重启律 `U(t+T,x)=U(t,U(T,x))`，不动初值等价于周期轨道；不构造演化。
-- [`SingPertCore.periodMap_existsUnique_of_contraction`](../SingularPerturbation/Core.lean#L169)：对上述演化，在非空完备度量空间中再给 `U(T,·)` 的压缩性，得唯一周期初值。
-- [`SingPertCore.periodMap_unique_in_set_of_exp_decay`](../SingularPerturbation/Core.lean#L179)：`T,λ>0`，在 `S` 中所有初值对、所有 `nT` 的距离按 `C exp(−λnT)` 控制且 `U(0,z)=z`，则 `S` 内两个周期初值相等；不造解。
-- [`SingPertCore.extendPeriodicReal_periodic`](../SingularPerturbation/Core.lean#L313)：任意非负时间数据，`T>0`，按半开基本周期延拓得到全实轴周期函数；不要求也不保证接缝连续。
-- [`SingPertCore.completeSpace_dirichletZeroEnds`](../SingularPerturbation/Core.lean#L364)：`a≤b` 时，`C([a,b],ℝ)` 内零端值闭子空间完备；此接口固定**实值**，没有任意完备值域的参数。
+- [`SingPertCore.periodMap_fixed_iff_periodic`](../SingularPerturbation/Core.lean#L165)：非负时间上 `U(0,x)=x` 及重启律 `U(t+T,x)=U(t,U(T,x))`，不动初值等价于周期轨道；不构造演化。
+- [`SingPertCore.periodMap_existsUnique_of_contraction`](../SingularPerturbation/Core.lean#L175)：对上述演化，在非空完备度量空间中再给 `U(T,·)` 的压缩性，得唯一周期初值。
+- [`SingPertCore.periodMap_unique_in_set_of_exp_decay`](../SingularPerturbation/Core.lean#L185)：`T,λ>0`，在 `S` 中所有初值对、所有 `nT` 的距离按 `C exp(−λnT)` 控制且 `U(0,z)=z`，则 `S` 内两个周期初值相等；不造解。
+- [`SingPertCore.extendPeriodicReal_periodic`](../SingularPerturbation/Core.lean#L319)：任意非负时间数据，`T>0`，按半开基本周期延拓得到全实轴周期函数；不要求也不保证接缝连续。
+- [`SingPertCore.completeSpace_dirichletZeroEnds`](../SingularPerturbation/Core.lean#L370)：`a≤b` 时，`C([a,b],ℝ)` 内零端值闭子空间完备；此接口固定**实值**，没有任意完备值域的参数。
 
 <a id="equations"></a>
 ## B. 规定方程类 · Заданные классы уравнений · Specified equation classes
@@ -88,7 +88,7 @@
 - [`DiplomEngine.FirstOrderGeneral.ClassicalJoint.classical_reduced_estimate_left`](../SingularPerturbation/Archive/OuterExpansion.lean#L2650)：同一标量退化方程，各时刻有全轴可微解且 `φ(−1,t)=u₋(t)` 连续；全局 C¹ 数据及沿图非零给 `t→t₀` 时在每个 `[−1,M]` 上一致连续依赖。
 - [`DiplomEngine.FirstOrderGeneral.VariationalPrep.diffQuot_ode`](../SingularPerturbation/Archive/OuterExpansion.lean#L3064)：同一退化方程，在 `t₀,t₀+h` 两切片、固定 `x` 给可微性、沿图非零及 `−f/A` 差值的积分分解，得非零 `h` 的差商在 `x` 的线性 ODE；不主张 `h→0` 收敛。
 - [`DiplomEngine.FirstOrderGeneral.regularCancel_of_data`](../SingularPerturbation/Archive/OuterExpansion.lean#L655)：`ε(uₓₓ−uₜ)=A uₓ+f` 的**单支正则部**：全空间任意 C² `A,f`、联合 C³ 退化解 `φ`、沿图 `A≠0`，左基点 `−1` 零值修正使正则残量的零、一阶 ε 系数消去。没有双侧层、传输或真正解的误差。
-- [`DiplomP2s.pdComposite_limit`](../SingularPerturbation/FiniteZones.lean#L193)：常数 `λᵢ>0` 的有限个松弛解 `εyᵢ′=fᵢ−λᵢyᵢ, yᵢ(0)=uᵢ` 的**显式和**，固定 `t>0` 时 `ε→0⁺` 极限为 `Σ fᵢ/λᵢ`；不处理耦合或初始层内的一致性。
+- [`DiplomP2s.pdComposite_limit`](../SingularPerturbation/FiniteZones.lean#L199)：常数 `λᵢ>0` 的有限个松弛解 `εyᵢ′=fᵢ−λᵢyᵢ, yᵢ(0)=uᵢ` 的**显式和**，固定 `t>0` 时 `ε→0⁺` 极限为 `Σ fᵢ/λᵢ`；不处理耦合或初始层内的一致性。
 
 **有限区间含参初值问题 · Задача Коши с параметром на отрезке · Parameter-dependent IVP on a finite interval.** 下列 [H1–H6](../SingularPerturbation/Archive/PhysicalRegularity.lean#L169) 对任意外部 `F,Fy,Ft,φ,b` 可验证：`s∈[0,1]`、`l<r`、正窗口与正管半径；邻近参数的空间切片闭段连续、内部 `φₛ=F(s,φ,t)`、初值 `b(t)`、值在 `[l,r]`；`b′(t₀)=d`。在裁入状态区间的相对管内，场及偏导连续，并在合同规定的点有实际状态 within 导数与时间导数。给的是**既有解族**，不从零构造 `φ`。`LocalFamily` 是对每个基时刻有这样的局部合同。
 
@@ -113,7 +113,7 @@
 - [`DiplomPhysical.Pullback.HalfLineResponse.outward_jet`](../SingularPerturbation/Archive/Matching.lean#L2405)：正半轴 `Y′=V, V′=bₓY+bV+H`，`Y(0)=d`，连续周期 `b,H,d`、`b` 的实际 within 导数及指数源；`V(0)=b(0)d−∫₀^∞H`，空间导数含端点。
 - [`DiplomPhysical.Pullback.HalfLineResponse.left_jet`](../SingularPerturbation/Archive/Matching.lean#L2452)：负半轴的同一系统，`a,H,d` 连续周期、`aₓ` 为实际 within 导数、`H` 指数衰减；原坐标中 `V(0)=a(0)d+∫₋∞⁰H`，注意加号。
 - [`DiplomPhysical.Pullback.HalfLineResponse.left_decay`](../SingularPerturbation/Archive/Matching.lean#L2500)：负半轴上连续有界的 `a` 远端 ≥`μ>0`，`H` 有指数界、端值 `d` 有界；对指定显式 `leftY,leftV` 给和的共同衰减率 `min(μ,k)/2`。
-- [`DiplomPhysical.Pullback.HalfLineResponse.decaying_response_unique`](../SingularPerturbation/HalfLine.lean#L93)：正半轴给 `y′=v, v′=bₓy+bv+H` 的实际 within 导数、`y(0)=d`，`b` 有界、连续 `H` 指数衰减；若 `y,v→0`，则二者等于指定响应和斜率。不是只要求 `y→0` 的唯一性。
+- [`DiplomPhysical.Pullback.HalfLineResponse.decaying_response_unique`](../SingularPerturbation/HalfLine.lean#L99)：正半轴给 `y′=v, v′=bₓy+bv+H` 的实际 within 导数、`y(0)=d`，`b` 有界、连续 `H` 指数衰减；若 `y,v→0`，则二者等于指定响应和斜率。不是只要求 `y→0` 的唯一性。
 - [`DiplomPhysical.Pullback.FirstMatch.coupled`](../SingularPerturbation/Archive/Matching.lean#L2890)：两半轴 `Y″=(aY)′+H`：可独立给 [SideFacts](../SingularPerturbation/Archive/Matching.lean#L2705)、两支端点背景值与斜率、正周期、共同源衰减和左右相反的尾部系数符号；`a₊(0,t)−a₋(0,t)≠0` 决定共同界面值，使总斜率匹配。构造 `Matched`，不比较其他匹配族。
 - [`DiplomPhysical.Pullback.RegularSideSolver.solve_on_strip`](../SingularPerturbation/Archive/Matching.lean#L1690)：`s∈[0,1]`，`uₛ=(x₀−b)(h−Wu)/a, u(0,t)=0`：连续周期数据、`a≠0, T>0`，得周期有界显式解和相对导数。不须先给具体物理外解。
 - [`DiplomPhysical.Pullback.RegularSideSolver.trace_of_side_data`](../SingularPerturbation/Archive/Matching.lean#L1744)：`x=b+(x₀−b)s` 在 `D` 中，`x₀−b≠0`，系数在 `D` 上连续周期且 `a≠0`；得 `a vₓ+Wv=h` 在开段成立、`v(b,t)=0` 和另一端的周期有界迹。
@@ -127,8 +127,8 @@
 - [`DiplomEngine.heatSolution_tendsto_initial`](../SingularPerturbation/Archive/Engines.lean#L1411)：全线可积 `f` 在点 `x` 连续，则卷积在 `t→0⁺` 时趋于 `f(x)`；本条不覆盖全体有界初值。
 - [`DiplomEngine.thetaKernel_heat_equation`](../SingularPerturbation/Archive/Engines.lean#L1568)：对 `L>0,t>0` 的空间周期化核 `Σₙ K(t,x+Ln)` 得热方程；周期是空间周期，不是时间周期解存在性。
 - [`DiplomRepair.weakMP_closed_zero`](../SingularPerturbation/Branches/ClosedMaximum.lean#L3260)：`T,ε>0`，闭带 `[-1,1]×ℝ` 连续、内部 C²˒¹、时间周期、端值为零，若 `ε(uₓₓ−uₜ)≥0` 则内部 `u≤0`。这里漂移及零阶系数**都为零**。
-- [`SingPertCore.dampedRDAMode_pde`](../SingularPerturbation/Core.lean#L235)：全平面上 `ε>0` 时，单个显式模态 `u=exp((b/ε)(x−L))exp(−μt)` 满足 `uₜ=εuₓₓ−buₓ−μu`；不是任意边值数据的解算子。
-- [`SingPertCore.dampedRDAMode_away_bound`](../SingularPerturbation/Core.lean#L251)：同一模态，`b,d>0, μ≥0`，在 `x≤L−d, t≥0` 对小正 ε 一致 ≤ `εᴺ`；不含右边界层内的界。
+- [`SingPertCore.dampedRDAMode_pde`](../SingularPerturbation/Core.lean#L241)：全平面上 `ε>0` 时，单个显式模态 `u=exp((b/ε)(x−L))exp(−μt)` 满足 `uₜ=εuₓₓ−buₓ−μu`；不是任意边值数据的解算子。
+- [`SingPertCore.dampedRDAMode_away_bound`](../SingularPerturbation/Core.lean#L257)：同一模态，`b,d>0, μ≥0`，在 `x≤L−d, t≥0` 对小正 ε 一致 ≤ `εᴺ`；不含右边界层内的界。
 
 <a id="model"></a>
 ## C. 论文模型专用 · Модель статьи · Results specific to the paper’s model
@@ -201,8 +201,8 @@
 
 在 `[0,1]` 上 `u″=q(u), u(0)=u₀, u(1)=u₁`。两种入口均要求 `q:ℝ→ℝ` 全局连续且反序，并在给定 `[a,b]` 上有 `|q|≤M`。
 
-1. **解算子障碍 · Барьеры для оператора решения · Solution-operator barriers.** [`DiplomP2mono.nagumo_monotone_end_to_end`](../SingularPerturbation/Nagumo/Monotone.lean#L435)：在闭段验证 `a≤T(a)`、`T(b)≤b`；`T(v)` 解给定端值和右端 `q(v(x))` 的线性问题。[例：`q(z)=−z`，端值 0、1，障碍 −1、2](../examples/Nagumo.lean#L8)。有函数障碍、已知对应算子不等式时，用[函数版本](../SingularPerturbation/Nagumo/FunctionBarriers.lean#L275)。
-2. **折角上下解 · Верхнее и нижнее решения с изломами · Upper and lower solutions with corners.** [`DiplomJumpNagumo.nagumo_jump_end_to_end`](../SingularPerturbation/Nagumo/JumpExistence.lean#L162)：`0<t₀<1`，全局连续的 `α,β` 在闭段满足 `a≤α≤β≤b`，端值夹住所给边值。两开侧有实际一、二阶导数，`q(α)≤α″, β″≤q(β)`；两侧一阶导数连续直到折点，在折点为真实单侧导数，`α′₋≤α′₊` 而 `β′₊≤β′₋`。[例：`q=0,t₀=1/2`，下解向上折、上解向下折](../examples/Nagumo.lean#L49)。
+1. **解算子障碍 · Барьеры для оператора решения · Solution-operator barriers.** [`DiplomP2mono.nagumo_monotone_end_to_end`](../SingularPerturbation/Nagumo/Monotone.lean#L441)：在闭段验证 `a≤T(a)`、`T(b)≤b`；`T(v)` 解给定端值和右端 `q(v(x))` 的线性问题。[例：`q(z)=−z`，端值 0、1，障碍 −1、2](../examples/Nagumo.lean#L8)。有函数障碍、已知对应算子不等式时，用[函数版本](../SingularPerturbation/Nagumo/FunctionBarriers.lean#L281)。
+2. **折角上下解 · Верхнее и нижнее решения с изломами · Upper and lower solutions with corners.** [`DiplomJumpNagumo.nagumo_jump_end_to_end`](../SingularPerturbation/Nagumo/JumpExistence.lean#L168)：`0<t₀<1`，全局连续的 `α,β` 在闭段满足 `a≤α≤β≤b`，端值夹住所给边值。两开侧有实际一、二阶导数，`q(α)≤α″, β″≤q(β)`；两侧一阶导数连续直到折点，在折点为真实单侧导数，`α′₋≤α′₊` 而 `β′₊≤β′₋`。[例：`q=0,t₀=1/2`，下解向上折、上解向下折](../examples/Nagumo.lean#L49)。
 
 两条输出有给定端值、在闭段连续的 `u`，并在**整个**开段有 `HasDerivAt (deriv u) (q (u x)) x`。无非线性解唯一性、无显式夹逼字段；不处理依赖斜率的右端。[导数与算子条件对照](Nagumo.md)。
 
@@ -243,4 +243,4 @@ import SingularPerturbation.Estimates.ExponentialTails
 
 相邻阶段：[Rev125 的双侧共同残量窗口](../SingularPerturbation/FirstOrder/Rev125BothSidesResidual.lean#L408) 也需 `Inputs, Fixed, StrictSideMargin`；[二阶匹配与斜率跳示例](../examples/SecondOrderStages.lean#L45) 使用同一组二阶代表及相应 C⁴/余量输入，不给全部非线性余项或完整有序障碍。见[阶段结果与假设](../REUSE.md)。
 
-**只需要其中的估计？ · Нужна только оценка? · Need only the estimate?** 周期标量函数处处负、需统一余量时，用已有的 [`DiplomPhysical.Pullback.ProtoR10.exists_neg_gap`](../SingularPerturbation/FirstOrder/R10Scalar.lean#L7)（连续、正周期）。已有缓冲与逐点扰动界时，用 [`SingPertCore.stateRangeOn_of_buffered_perturbation`](../SingularPerturbation/Core.lean#L52)（仍以 `P` 传区间端点）；指数尾、通量或线性响应则见 [A](#analysis)、[B](#equations)。这些引理不提供物理 `Inputs`、同一 `Fixed` 或严格余量。
+**只需要其中的估计？ · Нужна только оценка? · Need only the estimate?** 周期标量函数处处负、需统一余量时，用已有的 [`DiplomPhysical.Pullback.ProtoR10.exists_neg_gap`](../SingularPerturbation/FirstOrder/R10Scalar.lean#L7)（连续、正周期）。已有缓冲与逐点扰动界时，用 [`SingPertCore.stateRangeOn_of_buffered_perturbation`](../SingularPerturbation/Core.lean#L58)（仍以 `P` 传区间端点）；指数尾、通量或线性响应则见 [A](#analysis)、[B](#equations)。这些引理不提供物理 `Inputs`、同一 `Fixed` 或严格余量。
