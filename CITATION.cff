@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this repository in your work, please cite it using the metadata below."
+title: "singular-perturbation-lean"
+type: software
+authors:
+  - family-names: "Xiong"
+    given-names: "Zhuxuan"
+    alias: "熊祝萱"
+repository-code: "https://github.com/xzx-yyds/singular-perturbation-lean"
+url: "https://github.com/xzx-yyds/singular-perturbation-lean"
+license: "Apache-2.0"
+date-released: "2026-12-03"

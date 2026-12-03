@@ -84,3 +84,9 @@ for f in examples/*.lean checks/*.lean; do lake env lean "$f" || exit 1; done
 ## 尚未证明
 
 数据结构或以其他定理为前提的归约不能代替构造。由同一物理数据和二阶代表控制近区的完整非线性余项，再拼接三区有符号残量、构造同一对障碍和所需梯度界，仍是开放步骤。因此尚不能从原始方程数据推出一般的 `Cε²` 一致逼近，更不能推出任意阶误差或任意初相位在同一对障碍上的全未来吸引。部分闭状态区间触边的数据甚至不容许周期解；有关反例不是对具有严格正余量数据的否定。
+
+## 许可与引用
+
+- **版权归属**：`Copyright 2026 熊祝萱 (Zhuxuan Xiong)`
+- **开源协议**：采用 [Apache License 2.0](LICENSE)。
+- **学术引用**：见根目录 [CITATION.cff](CITATION.cff)（也可使用 GitHub 页面右侧的 Cite this repository）。
